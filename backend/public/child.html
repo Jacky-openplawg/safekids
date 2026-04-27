@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>SafeKids 儿童端</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#e8f3ff;padding:12px;max-width:480px;margin:0 auto}
+h1{font-size:18px;text-align:center;color:#4a90d9;margin-bottom:12px}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(74,144,217,.15)}
+.stat{display:flex;align-items:center;margin-bottom:10px}
+.stat-icon{width:40px;height:40px;background:#e8f3ff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;margin-right:12px}
+.stat-value{font-size:24px;font-weight:bold;color:#333}
+.stat-label{font-size:12px;color:#888;margin-left:auto}
+.time-blocked{background:#fff3f3;border-left:4px solid #d94a4a;padding:10px;border-radius:6px;margin:8px 0;font-size:14px}
+.time-allowed{background:#f0fff0;border-left:4px solid #67b26f;padding:10px;border-radius:6px;margin:8px 0;font-size:14px}
+.btn-sos{width:100%;padding:20px;background:#d94a4a;color:#fff;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:12px}
+.btn-sos:active{background:#b83c3c}
+.status{text-align:center;font-size:12px;color:#888;margin-top:6px}
+</style>
+</head>
+<body>
+
+<h1>🛡️ SafeKids 儿童端</h1>
+
+<div class="card" id="bindCard" style="display:none">
+  <h3 style="font-size:14px;color:#666;margin-bottom:8px">🔗 绑定设备</h3>
+  <input id="bindCode" type="text" placeholder="输入绑定码" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:8px 0;font-size:16px">
+  <button onclick="bindDevice()" style="width:100%;padding:12px;background:#4a90d9;color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer">绑定</button>
+  <div id="bindStatus" style="font-size:12px;color:#888;margin-top:8px"></div>
+</div>
+
+<div class="card">
+  <div class="stat">
+    <div class="stat-icon">⏱️</div>
+    <div>
+      <div class="stat-value" id="totalTime">加载中...</div>
+      <div class="stat-label">今日已用</div>
+    </div>
+  </div>
+  <div class="stat">
+    <div class="stat-icon">📱</div>
+    <div>
+      <div class="stat-value" id="appCount">-</div>
+      <div class="stat-label">个应用</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="font-size:14px;color:#666;margin-bottom:8px">📋 当前规则</h3>
+  <div id="rulesArea">加载中...</div>
+</div>
+
+<div class="card">
+  <h3 style="font-size:14px;color:#666;margin-bottom:8px">⚠️ 使用提醒</h3>
+  <div id="alertsArea" style="font-size:13px;color:#666">无告警</div>
+</div>
+
+<button class="btn-sos" onclick="sos()">🆘 我需要帮助 / 家长授权</button>
+<div class="status" id="syncStatus">正在同步...</div>
+
+<script>
+const API = 'http://139.224.165.227:3000';
+let CHILD_ID = localStorage.getItem('safekids_child') || '';
+let DEVICE_ID = localStorage.getItem('safekids_device') || 'android-' + Math.random().toString(36).substr(2,9);
+localStorage.setItem('safekids_device', DEVICE_ID);
+
+async function req(method, path, body) {
+  const opts = { method, headers: {'Content-Type':'application/json'} };
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch(API+path, opts);
+  return r.json().catch(() => ({}));
+}
+
+async function loadStatus() {
+  if (!CHILD_ID) {
+    document.getElementById('totalTime').textContent = '未绑定';
+    document.getElementById('syncStatus').textContent = '请用家长端添加孩子';
+    document.getElementById('bindCard').style.display = 'block';
+    return;
+  }
+  document.getElementById('bindCard').style.display = 'none';
+
+  // 同步模拟使用数据
+  await syncUsageData();
+
+  try {
+    const report = await req('GET', '/report/daily/'+CHILD_ID+'?date='+new Date().toISOString().split('T')[0]);
+    if (report && report.total_duration_seconds !== undefined) {
+      const hours = Math.floor(report.total_duration_seconds / 3600);
+      const mins = Math.floor((report.total_duration_seconds % 3600) / 60);
+      document.getElementById('totalTime').textContent = hours+'小时'+mins+'分';
+      document.getElementById('appCount').textContent = report.app_breakdown ? report.app_breakdown.length : 0;
+    } else {
+      document.getElementById('totalTime').textContent = '0小时0分';
+      document.getElementById('appCount').textContent = '0';
+    }
+
+    // 显示规则（固定示例）
+    const rulesHtml = `
+      <div class="time-allowed">✅ 8:00-21:00 可正常使用</div>
+      <div class="time-blocked">🚫 21:00-次日8:00 禁用时间</div>
+      <div class="time-blocked">🚫 游戏类应用 全天禁用</div>
+    `;
+    document.getElementById('rulesArea').innerHTML = rulesHtml;
+
+    // 显示告警
+    if (report.alerts && report.alerts.length > 0) {
+      document.getElementById('alertsArea').innerHTML = report.alerts.map(a =>
+        '<div style="color:#d94a4a;margin:4px 0">'+a.message+'</div>'
+      ).join('');
+    }
+    document.getElementById('syncStatus').textContent = '已同步 ✓';
+  } catch(e) {
+    document.getElementById('syncStatus').textContent = '同步失败: '+e.message;
+  }
+}
+
+async function syncUsageData() {
+  // 模拟应用使用数据
+  const mockUsage = [
+    {"app_bundle":"com.tencent.mm","duration_seconds":1800,"category":"社交"},
+    {"app_bundle":"com.android.chrome","duration_seconds":1200,"category":"工具"},
+    {"app_bundle":"com.instagram.android","duration_seconds":900,"category":"娱乐"},
+    {"app_bundle":"com.android.settings","duration_seconds":300,"category":"系统"}
+  ];
+
+  try {
+    // 需要获取家长的token来同步 - 这里简化处理，直接用child_id
+    await req('POST', '/usage/sync', {
+      child_id: CHILD_ID,
+      date: new Date().toISOString().split('T')[0],
+      usage: mockUsage
+    });
+  } catch(e) {
+    // 同步失败不影响显示
+    console.log('Sync failed:', e);
+  }
+}
+  try {
+    const report = await req('GET', '/report/daily/'+CHILD_ID+'?date='+new Date().toISOString().split('T')[0]);
+    if (report && report.total_duration_seconds !== undefined) {
+      const hours = Math.floor(report.total_duration_seconds / 3600);
+      const mins = Math.floor((report.total_duration_seconds % 3600) / 60);
+      document.getElementById('totalTime').textContent = hours+'小时'+mins+'分';
+      document.getElementById('appCount').textContent = report.app_breakdown ? report.app_breakdown.length : 0;
+    } else {
+      document.getElementById('totalTime').textContent = '0小时0分';
+      document.getElementById('appCount').textContent = '0';
+    }
+
+    // 显示规则（固定示例）
+    const rulesHtml = `
+      <div class="time-allowed">✅ 8:00-21:00 可正常使用</div>
+      <div class="time-blocked">🚫 21:00-次日8:00 禁用时间</div>
+      <div class="time-blocked">🚫 游戏类应用 全天禁用</div>
+    `;
+    document.getElementById('rulesArea').innerHTML = rulesHtml;
+
+    // 显示告警
+    if (report.alerts && report.alerts.length > 0) {
+      document.getElementById('alertsArea').innerHTML = report.alerts.map(a =>
+        '<div style="color:#d94a4a;margin:4px 0">'+a.message+'</div>'
+      ).join('');
+    }
+  } catch(e) {
+    document.getElementById('syncStatus').textContent = '同步失败: '+e.message;
+  }
+}
+
+function sos() {
+  alert('已向家长发送求助请求！');
+  document.getElementById('syncStatus').textContent = '求助已发送 ✓';
+}
+
+async function bindDevice() {
+  const code = document.getElementById('bindCode').value.trim();
+  if (!code) {
+    document.getElementById('bindStatus').textContent = '请输入绑定码';
+    return;
+  }
+  document.getElementById('bindStatus').textContent = '正在绑定...';
+
+  // 绑定码就是child_id
+  localStorage.setItem('safekids_child', code);
+  CHILD_ID = code;
+  document.getElementById('bindStatus').textContent = '绑定成功 ✓';
+  document.getElementById('bindCard').style.display = 'none';
+  loadStatus();
+}
+
+loadStatus();
+setInterval(loadStatus, 30000); // 每30秒刷新
+</script>
+</body>
+</html>

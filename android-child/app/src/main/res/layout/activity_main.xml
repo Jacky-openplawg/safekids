@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!-- 注册布局 -->
+    <LinearLayout
+        android:id="@+id/layoutRegister"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SafeKids 儿童端"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="请先注册设备"
+            android:textSize="16sp"
+            android:layout_marginTop="16dp"/>
+
+        <Button
+            android:id="@+id/btnRegister"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="注册设备"
+            android:layout_marginTop="24dp"/>
+
+    </LinearLayout>
+
+    <!-- 主布局 -->
+    <ScrollView
+        android:id="@+id/layoutMain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 设备状态 -->
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="@android:color/darker_gray"/>
+
+            <!-- 权限检查 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="使用统计权限"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="24dp"/>
+
+            <Button
+                android:id="@+id/btnCheckPermission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="授予使用统计权限"
+                android:layout_marginTop="8dp"/>
+
+            <!-- 上报服务 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📤 上报服务"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="24dp"/>
+
+            <TextView
+                android:id="@+id/tvServiceStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="服务未启动"
+                android:textSize="14sp"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:background="@android:color/darker_gray"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <Button
+                    android:id="@+id/btnStartService"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="启动上报"/>
+
+                <Button
+                    android:id="@+id/btnStopService"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="停止上报"
+                    android:visibility="gone"/>
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnPreviewUsage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="查看今日使用统计"
+                android:layout_marginTop="8dp"/>
+
+            <!-- 使用预览 -->
+            <TextView
+                android:id="@+id/tvUsagePreview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="点击上方按钮查看使用统计"
+                android:textSize="12sp"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:background="@android:color/darker_gray"
+                android:minHeight="60dp"/>
+
+            <!-- 规则执行服务 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚖️ 规则执行服务"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="24dp"/>
+
+            <TextView
+                android:id="@+id/tvRulesStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="规则服务未启动"
+                android:textSize="14sp"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:background="@android:color/darker_gray"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <Button
+                    android:id="@+id/btnStartRulesService"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="启动规则服务"/>
+
+                <Button
+                    android:id="@+id/btnStopRulesService"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="停止规则服务"
+                    android:visibility="gone"/>
+
+            </LinearLayout>
+
+            <!-- 规则区域 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📋 当前规则"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="24dp"/>
+
+            <TextView
+                android:id="@+id/tvRules"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="暂无规则"
+                android:textSize="14sp"
+                android:layout_marginTop="8dp"
+                android:padding="8dp"
+                android:background="@android:color/darker_gray"
+                android:minHeight="40dp"/>
+
+            <!-- 操作按钮 -->
+            <Button
+                android:id="@+id/btnRequestUnlock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="申请额外时间"
+                android:layout_marginTop="24dp"/>
+
+            <Button
+                android:id="@+id/btnSyncUsage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="手动同步使用记录"
+                android:layout_marginTop="8dp"/>
+
+            <!-- 说明 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="💡 说明：\n• 上报服务：每15分钟自动采集并上报App使用时长\n• 规则服务：定期检查并执行家长设置的规则\n• 启动服务后会在通知栏显示状态"
+                android:textSize="12sp"
+                android:textColor="@android:color/darker_gray"
+                android:layout_marginTop="32dp"
+                android:layout_marginBottom="16dp"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

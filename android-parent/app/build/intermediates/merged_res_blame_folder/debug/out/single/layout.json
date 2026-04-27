@@ -1,0 +1,46 @@
+[
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-mergeDebugResources-53:/layout/item_alert.xml",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/item_alert.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-mergeDebugResources-53:/layout/activity_main.xml",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-mergeDebugResources-53:/layout/activity_daily_report.xml",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/activity_daily_report.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-mergeDebugResources-53:/layout/activity_rules.xml",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/activity_rules.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-mergeDebugResources-53:/layout/item_child.xml",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/item_child.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-mergeDebugResources-53:/layout/item_app_usage.xml",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/item_app_usage.xml"
+    },
+    {
+        "merged": "com.safekids.parent.app-mergeDebugResources-53:/layout/item_unlock_request.xml",
+        "source": "com.safekids.parent.app-main-56:/layout/item_unlock_request.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-mergeDebugResources-53:/layout/activity_login.xml",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/activity_login.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-mergeDebugResources-53:/layout/activity_register.xml",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/activity_register.xml"
+    },
+    {
+        "merged": "com.safekids.parent.app-mergeDebugResources-53:/layout/activity_main.xml",
+        "source": "com.safekids.parent.app-main-56:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.safekids.parent.app-mergeDebugResources-53:/layout/activity_pending_requests.xml",
+        "source": "com.safekids.parent.app-main-56:/layout/activity_pending_requests.xml"
+    }
+]

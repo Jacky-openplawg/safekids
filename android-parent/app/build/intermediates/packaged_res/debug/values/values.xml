@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#FF5722</color>
+    <color name="background">#FAFAFA</color>
+    <color name="black">#000000</color>
+    <color name="divider">#E0E0E0</color>
+    <color name="error">#F44336</color>
+    <color name="info">#2196F3</color>
+    <color name="primary">#4CAF50</color>
+    <color name="primary_dark">#388E3C</color>
+    <color name="primary_light">#C8E6C9</color>
+    <color name="success">#4CAF50</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_hint">#BDBDBD</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="warning">#FF9800</color>
+    <color name="white">#FFFFFF</color>
+    <string name="add_child">添加孩子</string>
+    <string name="alerts">预警信息</string>
+    <string name="android_device">Android设备</string>
+    <string name="app_blacklist">应用黑名单</string>
+    <string name="app_name">SafeKids家长端</string>
+    <string name="app_usage">应用使用</string>
+    <string name="app_whitelist">应用白名单</string>
+    <string name="cancel">取消</string>
+    <string name="child_name">孩子名称</string>
+    <string name="children">孩子设备</string>
+    <string name="confirm">确定</string>
+    <string name="confirm_password">确认密码</string>
+    <string name="create_family">创建家庭</string>
+    <string name="daily_report">今日报告</string>
+    <string name="delete">删除</string>
+    <string name="edit">编辑</string>
+    <string name="error">错误</string>
+    <string name="family_name">家庭名称</string>
+    <string name="invalid_password">密码不能少于3位</string>
+    <string name="invalid_phone">请输入正确的手机号</string>
+    <string name="ios_device">iOS设备</string>
+    <string name="loading">加载中...</string>
+    <string name="login">登录</string>
+    <string name="login_failed">登录失败</string>
+    <string name="login_success">登录成功</string>
+    <string name="logout">退出登录</string>
+    <string name="my_family">我的家庭</string>
+    <string name="no_alerts">暂无预警</string>
+    <string name="no_children">暂无添加的孩子设备</string>
+    <string name="password">密码</string>
+    <string name="password_mismatch">两次密码输入不一致</string>
+    <string name="pause_all">一键暂停</string>
+    <string name="phone_number">手机号</string>
+    <string name="register">注册</string>
+    <string name="register_failed">注册失败</string>
+    <string name="register_success">注册成功</string>
+    <string name="retry">重试</string>
+    <string name="rules">管控规则</string>
+    <string name="rules_applied">规则已下发</string>
+    <string name="save">保存</string>
+    <string name="screen_time">屏幕时间</string>
+    <string name="select_device_type">选择设备类型</string>
+    <string name="time_window">使用时段</string>
+    <string name="total_usage">总使用时长</string>
+    <style name="Theme.SafeKids" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+    <style name="Theme.SafeKids.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+    <style name="Widget.SafeKids.Button" parent="Widget.MaterialComponents.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">8dp</item>
+    </style>
+    <style name="Widget.SafeKids.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">8dp</item>
+    </style>
+    <style name="Widget.SafeKids.CardView" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">12dp</item>
+        <item name="cardElevation">4dp</item>
+        <item name="contentPadding">16dp</item>
+    </style>
+    <style name="Widget.SafeKids.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">8dp</item>
+        <item name="boxCornerRadiusTopEnd">8dp</item>
+        <item name="boxCornerRadiusBottomStart">8dp</item>
+        <item name="boxCornerRadiusBottomEnd">8dp</item>
+    </style>
+</resources>

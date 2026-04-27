@@ -1,0 +1,207 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.safekids.child"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <!-- 网络权限 -->
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:5:5-66
+12-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:5:22-64
+13    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+13-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:6:5-78
+13-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:6:22-76
+14
+15    <!-- 使用统计权限 -->
+16    <uses-permission
+16-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:9:5-10:35
+17        android:name="android.permission.PACKAGE_USAGE_STATS"
+17-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:9:22-75
+18        android:required="false" />
+18-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:10:9-33
+19
+20    <!-- 前台服务权限 -->
+21    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+21-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:13:5-76
+21-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:13:22-74
+22    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+22-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:14:5-86
+22-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:14:22-84
+23
+24    <!-- 唤醒锁（确保服务不被休眠） -->
+25    <uses-permission android:name="android.permission.WAKE_LOCK" />
+25-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:17:5-67
+25-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:17:22-65
+26
+27    <!-- 开机自启动 -->
+28    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+28-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:20:5-80
+28-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:20:22-78
+29
+30    <permission
+30-->[androidx.core:core:1.9.0] /home/openclawg/.gradle/caches/transforms-3/0230c9bd38faa9138b19ef68be6c9f02/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
+31        android:name="com.safekids.child.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+31-->[androidx.core:core:1.9.0] /home/openclawg/.gradle/caches/transforms-3/0230c9bd38faa9138b19ef68be6c9f02/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
+32        android:protectionLevel="signature" />
+32-->[androidx.core:core:1.9.0] /home/openclawg/.gradle/caches/transforms-3/0230c9bd38faa9138b19ef68be6c9f02/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
+33
+34    <uses-permission android:name="com.safekids.child.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+34-->[androidx.core:core:1.9.0] /home/openclawg/.gradle/caches/transforms-3/0230c9bd38faa9138b19ef68be6c9f02/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
+34-->[androidx.core:core:1.9.0] /home/openclawg/.gradle/caches/transforms-3/0230c9bd38faa9138b19ef68be6c9f02/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
+35
+36    <application
+36-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:22:5-66:19
+37        android:name="com.safekids.child.ChildApp"
+37-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:23:9-33
+38        android:allowBackup="true"
+38-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:24:9-35
+39        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+39-->[androidx.core:core:1.9.0] /home/openclawg/.gradle/caches/transforms-3/0230c9bd38faa9138b19ef68be6c9f02/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
+40        android:debuggable="true"
+41        android:extractNativeLibs="false"
+42        android:label="@string/app_name"
+42-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:25:9-41
+43        android:networkSecurityConfig="@xml/network_security_config"
+43-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:26:9-69
+44        android:supportsRtl="true"
+44-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:27:9-35
+45        android:theme="@style/Theme.SafeKids"
+45-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:28:9-46
+46        android:usesCleartextTraffic="true" >
+46-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:29:9-44
+47        <activity
+47-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:31:9-39:20
+48            android:name="com.safekids.child.MainActivity"
+48-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:32:13-59
+49            android:exported="true"
+49-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:33:13-36
+50            android:screenOrientation="portrait" >
+50-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:34:13-49
+51            <intent-filter>
+51-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:35:13-38:29
+52                <action android:name="android.intent.action.MAIN" />
+52-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:36:17-68
+52-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:36:25-66
+53
+54                <category android:name="android.intent.category.LAUNCHER" />
+54-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:37:17-76
+54-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:37:27-74
+55            </intent-filter>
+56        </activity>
+57
+58        <!-- 使用统计上报服务 -->
+59        <service
+59-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:42:9-46:55
+60            android:name="com.safekids.child.UsageReporterService"
+60-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:43:13-49
+61            android:enabled="true"
+61-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:44:13-35
+62            android:exported="false"
+62-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:45:13-37
+63            android:foregroundServiceType="dataSync" />
+63-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:46:13-53
+64
+65        <!-- 规则执行服务 -->
+66        <service
+66-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:49:9-53:55
+67            android:name="com.safekids.child.RulesEnforcerService"
+67-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:50:13-49
+68            android:enabled="true"
+68-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:51:13-35
+69            android:exported="false"
+69-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:52:13-37
+70            android:foregroundServiceType="dataSync" />
+70-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:53:13-53
+71
+72        <!-- 开机自启动接收器 -->
+73        <receiver
+73-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:56:9-64:20
+74            android:name="com.safekids.child.BootReceiver"
+74-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:57:13-41
+75            android:enabled="true"
+75-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:58:13-35
+76            android:exported="true" >
+76-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:59:13-36
+77            <intent-filter>
+77-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:60:13-63:29
+78                <action android:name="android.intent.action.BOOT_COMPLETED" />
+78-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:61:17-78
+78-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:61:25-76
+79                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+79-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:62:17-81
+79-->/home/openclawg/Desktop/SafeKids/android-child/app/src/main/AndroidManifest.xml:62:25-79
+80            </intent-filter>
+81        </receiver>
+82
+83        <provider
+83-->[androidx.emoji2:emoji2:1.2.0] /home/openclawg/.gradle/caches/transforms-3/8a18688e055123956c8141df2b699333/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+84            android:name="androidx.startup.InitializationProvider"
+84-->[androidx.emoji2:emoji2:1.2.0] /home/openclawg/.gradle/caches/transforms-3/8a18688e055123956c8141df2b699333/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:25:13-67
+85            android:authorities="com.safekids.child.androidx-startup"
+85-->[androidx.emoji2:emoji2:1.2.0] /home/openclawg/.gradle/caches/transforms-3/8a18688e055123956c8141df2b699333/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:26:13-68
+86            android:exported="false" >
+86-->[androidx.emoji2:emoji2:1.2.0] /home/openclawg/.gradle/caches/transforms-3/8a18688e055123956c8141df2b699333/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:27:13-37
+87            <meta-data
+87-->[androidx.emoji2:emoji2:1.2.0] /home/openclawg/.gradle/caches/transforms-3/8a18688e055123956c8141df2b699333/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+88                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+88-->[androidx.emoji2:emoji2:1.2.0] /home/openclawg/.gradle/caches/transforms-3/8a18688e055123956c8141df2b699333/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:30:17-75
+89                android:value="androidx.startup" />
+89-->[androidx.emoji2:emoji2:1.2.0] /home/openclawg/.gradle/caches/transforms-3/8a18688e055123956c8141df2b699333/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:31:17-49
+90            <meta-data
+90-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/openclawg/.gradle/caches/transforms-3/dbef44b8b45759f95dac2293cdaaf705/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:29:13-31:52
+91                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+91-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/openclawg/.gradle/caches/transforms-3/dbef44b8b45759f95dac2293cdaaf705/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:30:17-78
+92                android:value="androidx.startup" />
+92-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/openclawg/.gradle/caches/transforms-3/dbef44b8b45759f95dac2293cdaaf705/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:31:17-49
+93            <meta-data
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+94                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+94-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+95                android:value="androidx.startup" />
+95-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+96        </provider>
+97
+98        <receiver
+98-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+99            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+100            android:directBootAware="false"
+100-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+101            android:enabled="true"
+101-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+102            android:exported="true"
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+103            android:permission="android.permission.DUMP" >
+103-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+104            <intent-filter>
+104-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+105                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+106            </intent-filter>
+107            <intent-filter>
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+108                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+109            </intent-filter>
+110            <intent-filter>
+110-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+111                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+111-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+111-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+112            </intent-filter>
+113            <intent-filter>
+113-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+114                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+114-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+114-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/openclawg/.gradle/caches/transforms-3/37904b27c598095a43a0434be0047b25/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+115            </intent-filter>
+116        </receiver>
+117    </application>
+118
+119</manifest>

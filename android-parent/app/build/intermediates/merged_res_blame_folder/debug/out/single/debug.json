@@ -1,0 +1,130 @@
+[
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/layout_item_child.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/item_child.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/drawable_ic_app.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/drawable/ic_app.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/mipmap-mdpi_ic_launcher_round.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/mipmap-mdpi/ic_launcher_round.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/mipmap-xxhdpi_ic_launcher_round.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/mipmap-xxhdpi/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.safekids.parent.app-merged_res-54:/layout_activity_pending_requests.xml.flat",
+        "source": "com.safekids.parent.app-main-56:/layout/activity_pending_requests.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/drawable_ic_info.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/drawable/ic_info.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/mipmap-hdpi_ic_launcher_round.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/mipmap-hdpi/ic_launcher_round.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/mipmap-hdpi_ic_launcher.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/mipmap-hdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/layout_activity_rules.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/activity_rules.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/drawable_ic_empty.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/drawable/ic_empty.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/mipmap-xhdpi_ic_launcher.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/mipmap-xhdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/drawable_ic_chevron_right.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/drawable/ic_chevron_right.xml"
+    },
+    {
+        "merged": "com.safekids.parent.app-merged_res-54:/layout_activity_main.xml.flat",
+        "source": "com.safekids.parent.app-main-56:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/mipmap-xxxhdpi_ic_launcher_round.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/mipmap-xxxhdpi/ic_launcher_round.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/layout_activity_main.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/menu_menu_main.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/menu/menu_main.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/drawable_ic_warning.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/drawable/ic_warning.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/mipmap-xhdpi_ic_launcher_round.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/mipmap-xhdpi/ic_launcher_round.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/drawable_ic_back.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/drawable/ic_back.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/layout_item_app_usage.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/item_app_usage.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/layout_activity_daily_report.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/activity_daily_report.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/layout_activity_login.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/activity_login.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/layout_activity_register.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/activity_register.xml"
+    },
+    {
+        "merged": "com.safekids.parent.app-merged_res-54:/layout_item_unlock_request.xml.flat",
+        "source": "com.safekids.parent.app-main-56:/layout/item_unlock_request.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/drawable_ic_child.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/drawable/ic_child.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/drawable_ic_prev.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/drawable/ic_prev.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/mipmap-mdpi_ic_launcher.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/mipmap-mdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/mipmap-xxxhdpi_ic_launcher.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/mipmap-xxxhdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/drawable_ic_next.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/drawable/ic_next.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/layout_item_alert.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/layout/item_alert.xml"
+    },
+    {
+        "merged": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-merged_res-54:/mipmap-xxhdpi_ic_launcher.xml.flat",
+        "source": "/home/openclawg/.gradle/daemon/8.4/com.safekids.parent.app-main-56:/mipmap-xxhdpi/ic_launcher.xml"
+    }
+]

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#67B26F</color>
+    <color name="primary">#4A90D9</color>
+    <color name="primary_dark">#3A7BC8</color>
+    <string name="app_name">SafeKids儿童端</string>
+    <style name="Theme.SafeKids" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#4a90d9</item>
+        <item name="colorPrimaryDark">#3a7bc8</item>
+        <item name="colorAccent">#67b26f</item>
+    </style>
+</resources>

@@ -1,0 +1,28 @@
+R_DEF: Internal format may change without notice
+local
+color accent
+color primary
+color primary_dark
+id btnCheckPermission
+id btnPreviewUsage
+id btnRegister
+id btnRequestUnlock
+id btnStartRulesService
+id btnStartService
+id btnStopRulesService
+id btnStopService
+id btnSyncUsage
+id etMinutes
+id etReason
+id layoutMain
+id layoutRegister
+id tvRules
+id tvRulesStatus
+id tvServiceStatus
+id tvStatus
+id tvUsagePreview
+layout activity_main
+layout dialog_unlock_request
+string app_name
+style Theme.SafeKids
+xml network_security_config

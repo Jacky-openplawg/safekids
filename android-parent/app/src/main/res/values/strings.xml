@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SafeKids家长端</string>
+
+    <!-- Auth -->
+    <string name="login">登录</string>
+    <string name="register">注册</string>
+    <string name="logout">退出登录</string>
+    <string name="phone_number">手机号</string>
+    <string name="password">密码</string>
+    <string name="confirm_password">确认密码</string>
+    <string name="login_success">登录成功</string>
+    <string name="register_success">注册成功</string>
+    <string name="login_failed">登录失败</string>
+    <string name="register_failed">注册失败</string>
+    <string name="password_mismatch">两次密码输入不一致</string>
+    <string name="invalid_phone">请输入正确的手机号</string>
+    <string name="invalid_password">密码不能少于3位</string>
+
+    <!-- Family -->
+    <string name="my_family">我的家庭</string>
+    <string name="create_family">创建家庭</string>
+    <string name="family_name">家庭名称</string>
+    <string name="add_child">添加孩子</string>
+    <string name="child_name">孩子名称</string>
+    <string name="select_device_type">选择设备类型</string>
+    <string name="android_device">Android设备</string>
+    <string name="ios_device">iOS设备</string>
+
+    <!-- Home -->
+    <string name="children">孩子设备</string>
+    <string name="no_children">暂无添加的孩子设备</string>
+    <string name="daily_report">今日报告</string>
+    <string name="alerts">预警信息</string>
+    <string name="no_alerts">暂无预警</string>
+    <string name="screen_time">屏幕时间</string>
+    <string name="total_usage">总使用时长</string>
+    <string name="app_usage">应用使用</string>
+
+    <!-- Rules -->
+    <string name="rules">管控规则</string>
+    <string name="app_blacklist">应用黑名单</string>
+    <string name="app_whitelist">应用白名单</string>
+    <string name="time_window">使用时段</string>
+    <string name="pause_all">一键暂停</string>
+    <string name="rules_applied">规则已下发</string>
+
+    <!-- Common -->
+    <string name="loading">加载中...</string>
+    <string name="error">错误</string>
+    <string name="retry">重试</string>
+    <string name="cancel">取消</string>
+    <string name="confirm">确定</string>
+    <string name="save">保存</string>
+    <string name="delete">删除</string>
+    <string name="edit">编辑</string>
+</resources>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>SafeKids H5 测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f5f5;padding:12px;max-width:480px;margin:0 auto}
+h1{font-size:18px;text-align:center;color:#333;margin-bottom:12px}
+h2{font-size:14px;color:#666;margin:16px 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px}
+.panel{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+input,select{display:width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:14px;margin-bottom:8px}
+button{width:100%;padding:12px;background:#4a90d9;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;margin-bottom:8px;cursor:pointer}
+button:active{background:#3a7bc8}
+button.secondary{background:#67b26f}
+button.danger{background:#d94a4a}
+pre{background:#f0f0f0;padding:10px;border-radius:8px;font-size:12px;overflow-x:auto;max-height:200px;overflow-y:auto;margin-top:8px}
+label{font-size:12px;color:#888;display:block;margin-bottom:2px}
+.token-info{background:#e8f4fd;padding:8px;border-radius:6px;font-size:12px;color:#333;word-break:break-all}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<h1>SafeKids H5 测试</h1>
+
+<div class="panel">
+  <h2>连接状态</h2>
+  <div id="serverStatus">检测中...</div>
+  <input id="apiBase" value="http://139.224.165.227:3000" style="margin-top:8px">
+  <button onclick="checkHealth()">检查连接</button>
+</div>
+
+<div class="panel">
+  <h2>登录/注册</h2>
+  <input id="phone" placeholder="手机号" value="13800000001">
+  <input id="password" type="password" placeholder="密码" value="test123">
+  <button onclick="register()">注册</button>
+  <button onclick="login()" class="secondary">登录</button>
+  <div id="tokenDisplay" class="token-info hidden">Token: <span id="token"></span></div>
+</div>
+
+<div id="authSection" class="hidden">
+  <div class="panel">
+    <h2>创建家庭</h2>
+    <input id="familyName" placeholder="家庭名称" value="我的家庭">
+    <button onclick="createFamily()">创建家庭</button>
+  </div>
+
+  <div class="panel">
+    <h2>添加孩子</h2>
+    <input id="childName" placeholder="孩子名称" value="小明">
+    <select id="deviceType">
+      <option value="ios">iOS</option>
+      <option value="android" selected>Android</option>
+      <option value="huawei">华为</option>
+      <option value="xiaomi">小米</option>
+    </select>
+    <button onclick="addChild()">添加孩子</button>
+  </div>
+
+  <div class="panel">
+    <h2>同步用量</h2>
+    <label>应用数据 (JSON数组)</label>
+    <textarea id="usageData" rows="4" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:14px;margin-bottom:8px;font-family:monospace">[
+  {"app_bundle":"com.instagram.app","duration_seconds":3600,"category":"社交"},
+  {"app_bundle":"com.apple.youtube","duration_seconds":7200,"category":"娱乐"},
+  {"app_bundle":"com.game.pubg","duration_seconds":5400,"category":"游戏"}
+]</textarea>
+    <button onclick="syncUsage()">同步用量</button>
+  </div>
+
+  <div class="panel">
+    <h2>查看日报</h2>
+    <input id="reportDate" type="date" value="">
+    <button onclick="getDailyReport()" class="secondary">获取日报</button>
+  </div>
+
+  <div class="panel">
+    <h2>查看告警</h2>
+    <button onclick="getAlerts()">获取告警列表</button>
+  </div>
+
+  <div class="panel">
+    <button onclick="logout()" class="danger">退出登录</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>响应结果</h2>
+  <pre id="result">等待操作...</pre>
+</div>
+
+<script>
+let API = '';
+let TOKEN = localStorage.getItem('safekids_token') || '';
+let FAMILY_ID = localStorage.getItem('safekids_family') || '';
+let CHILD_ID = localStorage.getItem('safekids_child') || '';
+
+document.getElementById('apiBase').value = localStorage.getItem('safekids_api') || 'http://139.224.165.227:3000';
+document.getElementById('reportDate').value = new Date().toISOString().split('T')[0];
+
+if (TOKEN) {
+  document.getElementById('tokenDisplay').classList.remove('hidden');
+  document.getElementById('token').textContent = TOKEN.substring(0,30)+'...';
+  document.getElementById('authSection').classList.remove('hidden');
+}
+
+async function checkHealth() {
+  API = document.getElementById('apiBase').value.trim();
+  localStorage.setItem('safekids_api', API);
+  try {
+    const r = await fetch(API+'/health');
+    const d = await r.json();
+    document.getElementById('serverStatus').innerHTML = '✅ 后端在线 <span style="color:#67b26f">'+JSON.stringify(d)+'</span>';
+  } catch(e) {
+    document.getElementById('serverStatus').innerHTML = '❌ 连接失败: '+e.message;
+  }
+}
+
+async function req(method, path, body) {
+  const opts = {
+    method,
+    headers: {'Content-Type':'application/json'}
+  };
+  if (TOKEN) opts.headers['Authorization'] = 'Bearer '+TOKEN;
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch(API+path, opts);
+  const text = await r.text();
+  let data;
+  try { data = JSON.parse(text); } catch { data = text; }
+  return { status: r.status, data };
+}
+
+function show(d) {
+  document.getElementById('result').textContent = JSON.stringify(d, null, 2);
+}
+
+async function register() {
+  const phone = document.getElementById('phone').value;
+  const password = document.getElementById('password').value;
+  const {status, data} = await req('POST', '/auth/register', {phone, password});
+  if (status === 201) {
+    TOKEN = data.token;
+    localStorage.setItem('safekids_token', TOKEN);
+    document.getElementById('tokenDisplay').classList.remove('hidden');
+    document.getElementById('token').textContent = TOKEN.substring(0,30)+'...';
+    document.getElementById('authSection').classList.remove('hidden');
+  }
+  show(data);
+}
+
+async function login() {
+  const phone = document.getElementById('phone').value;
+  const password = document.getElementById('password').value;
+  const {status, data} = await req('POST', '/auth/login', {phone, password});
+  if (status === 200) {
+    TOKEN = data.token;
+    localStorage.setItem('safekids_token', TOKEN);
+    document.getElementById('tokenDisplay').classList.remove('hidden');
+    document.getElementById('token').textContent = TOKEN.substring(0,30)+'...';
+    document.getElementById('authSection').classList.remove('hidden');
+  }
+  show(data);
+}
+
+async function createFamily() {
+  const name = document.getElementById('familyName').value;
+  const {status, data} = await req('POST', '/family', {name});
+  if (status === 201 && data.family) {
+    FAMILY_ID = data.family.id;
+    localStorage.setItem('safekids_family', FAMILY_ID);
+  }
+  show(data);
+}
+
+async function addChild() {
+  if (!FAMILY_ID) { alert('请先创建家庭'); return; }
+  const name = document.getElementById('childName').value;
+  const device_type = document.getElementById('deviceType').value;
+  const {status, data} = await req('POST', '/family/'+FAMILY_ID+'/children', {name, device_type});
+  if (status === 201 && data.child) {
+    CHILD_ID = data.child.id;
+    localStorage.setItem('safekids_child', CHILD_ID);
+  }
+  show(data);
+}
+
+async function syncUsage() {
+  if (!CHILD_ID) { alert('请先添加孩子'); return; }
+  const date = document.getElementById('reportDate').value;
+  let usage;
+  try { usage = JSON.parse(document.getElementById('usageData').value); } catch(e) { alert('JSON格式错误'); return; }
+  const {data} = await req('POST', '/usage/sync', {child_id: CHILD_ID, date, usage});
+  show(data);
+}
+
+async function getDailyReport() {
+  if (!CHILD_ID) { alert('请先添加孩子'); return; }
+  const date = document.getElementById('reportDate').value;
+  const {data} = await req('GET', '/report/daily/'+CHILD_ID+'?date='+date);
+  show(data);
+}
+
+async function getAlerts() {
+  if (!CHILD_ID) { alert('请先添加孩子'); return; }
+  const {data} = await req('GET', '/report/alerts/'+CHILD_ID);
+  show(data);
+}
+
+function logout() {
+  TOKEN = ''; FAMILY_ID = ''; CHILD_ID = '';
+  localStorage.clear();
+  document.getElementById('tokenDisplay').classList.add('hidden');
+  document.getElementById('authSection').classList.add('hidden');
+  document.getElementById('result').textContent = '已退出';
+}
+
+checkHealth();
+</script>
+</body>
+</html>

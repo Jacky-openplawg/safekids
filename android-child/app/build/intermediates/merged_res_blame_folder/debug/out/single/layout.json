@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.safekids.child.app-mergeDebugResources-33:/layout/activity_main.xml",
+        "source": "com.safekids.child.app-main-36:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.safekids.child.app-mergeDebugResources-33:/layout/dialog_unlock_request.xml",
+        "source": "com.safekids.child.app-main-36:/layout/dialog_unlock_request.xml"
+    }
+]
